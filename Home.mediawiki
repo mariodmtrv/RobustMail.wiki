@@ -16,7 +16,13 @@ Message delivery is important - successful delivery is favored over latency, los
  Non-repudiation is out of scope  - the service makes best effort to suggest recipient address correction and deliver the message to the proper mail provider and assumes that it will handle it properly, not when or whether the recipients have opened it.
 </li>
 </ul>
-
+== How to run ==
+<ul>
+<li>Install the project requirements with pip install requirements.txt</li>
+<li>Export your relevant api keys as per settings.py</li>
+<li>Run the unit tests with nosetests</li>
+<li>Run the application with python RobustMail.py</li>
+</ul>
 
 = Architecture =
 == Overview ==
