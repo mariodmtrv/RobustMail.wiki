@@ -41,4 +41,4 @@ Support for complex messages, rich text editor, etc.
 Add HTTPS for the application, login for senders in the front end, api keys for the REST API
 === Reliability ===
 Implement the status checks and retry sending a message if the provider did not deliver it
-Storing sent messages in MongoDB for archiving purposes. Whether this is relevant depends on whether the service performs only forwarding or has a more extended functionality
+Storing sent messages in MongoDB for archiving purposes. Whether this is relevant depends on whether the service performs only forwarding or has a more extended functionality. (Mongo would be a good solution for this, since the archive may become pretty large and only simple querying would be needed)
