@@ -1,0 +1,1 @@
+See my resume at https://www.hashdoc.com/documents/168277/mario-dimitrov-resume
