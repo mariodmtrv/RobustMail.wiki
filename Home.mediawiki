@@ -6,7 +6,7 @@ RobustMail is a mail delivery service, that allows abstraction between multiple 
 == Restrictions and Assumptions ==
 <ul>
 <li>
-Messages will be sent by the instance owner or its trusted associates to conduct their relevant cammunication.
+Messages will be sent by the instance owner or its trusted associates to conduct their relevant communication.
 Identification of spamming behavior is out of service scope.
 </li>
 <li>
@@ -23,11 +23,11 @@ Message delivery is important - successful delivery is favored over latency, los
 The service is accessible through an API or simple Front-end.
 Upon receiving a message it enters the Celery task queue and is then passed to the MessageService, which takes care of choosing the most preferred working provider, which to process the message.
 == Message Broker ==
-Celery is listed as a non-functional requirement for assynchronous processing. Celery supports multiple message brokers, but the best supported,widely used and recommended by Celery are:
+Celery is listed as a non-functional requirement for asynchronous processing. Celery supports multiple message brokers, but the best supported,widely used and recommended by Celery are:
 ===Redis===
-Redis is a high performance message broker and supports most of the features. However as per its oficial persistence documentation [http://redis.io/topics/persistence] it favors low latency over keeping the latest written data in case of service failure and the recommended mode to improve that is AOF with fsync every second. They also list potential issues with the append only mode. 
+Redis is a high-performance message broker and supports most of the features. However as per its official persistence documentation [http://redis.io/topics/persistence] it favors low latency over keeping the latest written data in case of service failure and the recommended mode to improve that is AOF with fsync every second. They also list potential issues with the append-only mode. 
 ===RabbitMQ===
-RabbitMQ is the recommended solution, it is widely deployed, tested and supports all features, including delivery acknowledgements. Focuses on reliability, however allows multiple configurations to improve performance. It also includes management and monitoring solutions. 
+RabbitMQ is the recommended solution, it is widely deployed, tested and supports all features, including delivery acknowledgments. Focuses on reliability, however allows multiple configurations to improve performance. It also includes management and monitoring solutions. 
 == Provider Priority ==
 A modern mail delivery provider has relatively low server failure rates, so it is assumed that the service owner has a preferred mail provider with high message sending quota and keeps the additional services with lower quotas for failover.
 The provider priority algorithm tries to send the message with the top preferred provider that is assumed available. In case that fails, the provider is retried after a fixed time, preference considered. In case all providers are unavailable,
@@ -39,3 +39,5 @@ Completing this step quickly being a priority, Heroku was chosen as a Cloud plat
 Support for complex messages, rich text editor, etc.
 === Security ===
 Add HTTPS for the application, login for senders in the front end, api keys for the REST API
+=== Reliability ===
+Implement the status checks and retry sending a message if the provider did not deliver it
