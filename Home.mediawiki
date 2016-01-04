@@ -26,10 +26,10 @@ Message delivery is important - successful delivery is favored over latency, los
 
 = Architecture =
 == Overview ==
-The service is accessible through an API or simple Front-end.
-Upon receiving a message it enters the Celery task queue and is then passed to the MessageService, which takes care of choosing the most preferred working provider, which to process the message.
+The service is accessible through an API or simple Front-end with client-side validation.
+Upon receiving a message, it enters the RabbitMQ based Celery task queue and is then passed to the MessageService, which takes care of choosing the most preferred working provider, which to process the message. This simple design allows retrying providers in case some of them are unavailable and also improves the behaviour in case the service itself is restarted. Syntax-wise and MX record validation is available for emails.
 == Message Broker ==
-Celery is listed as a non-functional requirement for asynchronous processing. Celery supports multiple message brokers, but the best supported,widely used and recommended by Celery are:
+Celery is listed as a non-functional requirement for asynchronous processing. Celery supports multiple message brokers, but the best supported, widely used and recommended by Celery are:
 ===Redis===
 Redis is a high-performance message broker and supports most of the features. However as per its official persistence documentation [http://redis.io/topics/persistence] it favors low latency over keeping the latest written data in case of service failure and the recommended mode to improve that is AOF with fsync every second. They also list potential issues with the append-only mode. 
 ===RabbitMQ===
