@@ -77,14 +77,14 @@ Checks the email address syntactically and MX record-wise, does not guarantee th
 
 = Architecture =
 == Overview ==
-The service is accessible through an API or simple Front-end with client-side validation.
-Upon receiving a message via the REST service, it is validated and if accepted enters the RabbitMQ powered Celery task queue which  passed it to the MessageService. It takes care of choosing the most preferred working provider, which to process the message. This simple design allows retrying providers in case some of them are unavailable and also improves the reliability in case the service itself is restarted, because of the RabbitMQ nature. Syntax-wise and MX record validation is available for emails.
+The service is accessible through an API or simple Front-end.
+Upon receiving a message via the REST service, it is validated and if accepted enters the RabbitMQ powered Celery task queue which  passed it to the MessageService. It takes care of managing message providers and which one to process the message. This simple design allows retrying providers in case some of them are unavailable and also improves the reliability in case the service itself is restarted, because of the RabbitMQ nature. Syntax-wise and MX record validation is available for emails.
 == Message Broker ==
 Celery is listed as a non-functional requirement for asynchronous processing. Celery supports multiple message brokers, but the best supported, widely used and recommended by Celery are:
 ===Redis===
-Redis is a high-performance message broker and supports most of the features. However as per its official persistence documentation [http://redis.io/topics/persistence] it favors low latency over keeping the latest written data in case of service failure and the recommended mode to improve that is AOF with fsync every second. They also list potential issues with the append-only mode. Redis will be used as result backend when results are needed
+Redis is a high-performance message broker and supports most of the features. However as per its official persistence documentation [http://redis.io/topics/persistence] it favors low latency over keeping the latest written data in case of service failure and the recommended mode to improve that is AOF with fsync every second. They also list potential issues with the append-only mode. Redis will be used as result backend when results are needed, because of its good performance and for reducing CloudAMQP message consumption.
 ===RabbitMQ===
-RabbitMQ is the recommended solution, it is widely deployed, tested and supports all features, including delivery acknowledgments. Focuses on reliability, however allows multiple configurations to improve performance. It also includes management and monitoring solutions. For the prototype purpose gossiping and mingle are disabled to fit the app in the CloudAMQP quotas
+RabbitMQ is the recommended solution, it is widely deployed, tested and supports all features, including delivery acknowledgments. Focuses on reliability, however allows multiple configurations to improve performance. It also includes management and monitoring solutions. For the prototype purpose gossiping and mingle are disabled to fit the app in the CloudAMQP quotas.
 == Provider Priority ==
 A modern mail delivery provider has relatively low server failure rates, so it is assumed that the service owner has a preferred mail provider with high message sending quota and keeps the additional services with lower quotas for failover.
 The provider priority algorithm tries to send the message with the top preferred provider that is assumed available. In case that fails, the provider is retried after a fixed time, preference considered. In case all providers are unavailable,
